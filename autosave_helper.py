@@ -2,7 +2,7 @@
 r"""
 CAD & Office 智能自动保存助手
 Version: v1.1.0
-Copyright © 2026 AutoSaveHelper. All Rights Reserved.
+Copyright © 2026 gjd. All Rights Reserved.
 
 支持软件：
     - CAD 制图平台：Autodesk AutoCAD、中望CAD (ZWCAD)、浩辰CAD (GstarCAD)
@@ -30,7 +30,7 @@ from logging.handlers import RotatingFileHandler
 
 APP_NAME = "CAD & Office 自动保存助手"
 APP_VERSION = "v1.1.0"
-APP_COPYRIGHT = "Copyright © 2026 AutoSaveHelper. All Rights Reserved."
+APP_COPYRIGHT = "Copyright © 2026 gjd. All Rights Reserved."
 
 # 开启 Windows 原生高 DPI 缩放支持，确保高分屏文字锐利清晰
 try:
@@ -1158,4 +1158,5 @@ if __name__ == "__main__":
     except Exception as e:
         write_crash_log("程序顶层崩溃", e)
 ```
+
 

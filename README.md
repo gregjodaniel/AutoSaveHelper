@@ -54,5 +54,6 @@ pyinstaller -w -F autosave_helper.py -i icon.ico --name "CAD_Office_AutoSaveHelp
 
 ## 📄 版权声明
 
-Copyright © 2026 AutoSaveHelper. All Rights Reserved.
+Copyright © 2026 gjd. All Rights Reserved.
+
 
