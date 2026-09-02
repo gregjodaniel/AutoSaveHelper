@@ -1,8 +1,8 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 r"""
 CAD & Office 智能自动保存助手
 Version: v1.1.0
-Copyright © 2026 gjd. All Rights Reserved.
+Copyright © 2026 glq. All Rights Reserved.
 
 支持软件：
     - CAD 制图平台：Autodesk AutoCAD、中望CAD (ZWCAD)、浩辰CAD (GstarCAD)
@@ -30,9 +30,9 @@ from logging.handlers import RotatingFileHandler
 
 APP_NAME = "CAD & Office 自动保存助手"
 APP_VERSION = "v1.1.0"
-APP_COPYRIGHT = "Copyright © 2026 gjd. All Rights Reserved."
+APP_COPYRIGHT = "Copyright © 2026 glq. All Rights Reserved."
 
-# 开启 Windows 原生高 DPI 缩放支持，确保高分屏文字锐利清晰
+# 1. 开启 Windows 原生高 DPI 缩放支持，确保高分屏文字锐利清晰
 try:
     ctypes.windll.shcore.SetProcessDpiAwareness(1)
 except Exception:
@@ -40,6 +40,18 @@ except Exception:
         ctypes.windll.user32.SetProcessDPIAware()
     except Exception:
         pass
+
+# 2. 注入独立 Windows AppID，确保任务栏图标独立且不被系统默认图标覆盖
+try:
+    APP_ID = 'glq.tools.autosave_helper.v1'
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_ID)
+except Exception:
+    pass
+
+# 3. 通用图标路径定位函数（兼容 PyInstaller 运行态与源码态）
+def get_app_icon(icon_name="app_icon.ico"):
+    base_dir = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base_dir, icon_name)
 
 import psutil
 
@@ -622,6 +634,12 @@ def background_loop():
 
 
 def make_icon_image(color="#1d4ed8"):
+    ico_path = get_app_icon("app_icon.ico")
+    if os.path.exists(ico_path):
+        try:
+            return Image.open(ico_path)
+        except Exception:
+            pass
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     draw.ellipse((6, 6, 58, 58), fill=color)
@@ -649,6 +667,20 @@ class Panel:
     def __init__(self, root):
         self.root = root
         self.win = tk.Toplevel(root)
+        
+        # 核心 1：创建瞬间立刻隐藏，杜绝白屏/黑框与窗口撕裂
+        self.win.withdraw()
+        
+        # 核心 2：绑定高清应用图标
+        ico = get_app_icon("app_icon.ico")
+        if os.path.exists(ico):
+            try:
+                self.win.iconbitmap(ico)
+            except Exception:
+                pass
+                
+        # 核心 3：强制刷新底层 Windows 消息泵（关键！防止任务栏图标羽毛闪烁跳变）
+        self.win.update_idletasks()
         
         self.win.title(APP_NAME)
         self.win.geometry("780x600")
@@ -1142,6 +1174,13 @@ if __name__ == "__main__":
 
         _root = tk.Tk()
         _root.withdraw()
+        ico = get_app_icon("app_icon.ico")
+        if os.path.exists(ico):
+            try:
+                _root.iconbitmap(default=ico)
+            except Exception:
+                pass
+        _root.update_idletasks()
 
         bg_thread = threading.Thread(target=background_loop, daemon=True)
         bg_thread.start()
@@ -1157,6 +1196,5 @@ if __name__ == "__main__":
         raise
     except Exception as e:
         write_crash_log("程序顶层崩溃", e)
-```
 
 
