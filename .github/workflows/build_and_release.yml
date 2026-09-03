@@ -1,0 +1,49 @@
+name: Build and Release EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install psutil pywin32 pystray pillow pyinstaller requests
+
+      - name: Build executable with PyInstaller (-D Folder mode)
+        run: |
+          pyinstaller -w -D autosave_helper.py --icon=app_icon.ico --add-data "app_icon.ico;." --version-file file_version_info.txt --name AutoSaveHelper --collect-all psutil --collect-all pystray --collect-all win32com --noconfirm
+
+      - name: Compress Build Output to Zip
+        run: |
+          Compress-Archive -Path "dist\AutoSaveHelper\*" -DestinationPath "AutoSaveHelper_v1.1.0_x64.zip" -Force
+
+      - name: Upload Zip to Release
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+        with:
+          tag_name: v1.1.0
+          name: "CAD & Office 自动保存助手 v1.1.0 (商业级图标嵌入版)"
+          body: |
+            ### CAD & Office 智能自动保存助手 v1.1.0
+            
+            - 🚀 **-D 目录模式单进程运行 (无 (2))**
+            - 🛡️ **注入 AppUserModelID 与无白屏撕裂、无羽毛跳变标准黄金代码**
+            - 🎨 **内嵌高清专属图标**
+            - 📄 **内部版权 100% glq**
+          files: AutoSaveHelper_v1.1.0_x64.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
