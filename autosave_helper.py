@@ -496,6 +496,13 @@ def get_documents_collection(app, profile):
     return None
 
 
+def truncate_filename(filename: str, max_len: int = 38) -> str:
+    if not filename or len(filename) <= max_len:
+        return filename
+    half = (max_len - 3) // 2
+    return f"{filename[:half]}...{filename[-half:]}"
+
+
 def silent_save(app, profile):
     try:
         docs = get_documents_collection(app, profile)
@@ -523,9 +530,10 @@ def silent_save(app, profile):
                 if not doc_saved and doc_path:
                     doc.Save()
                     base_name = os.path.basename(full_name)
+                    display_name = truncate_filename(base_name, 38)
                     logging.info("[%s] 已静默保存: %s", profile["short_name"], full_name)
                     with _status_lock:
-                        _current_status["last_save"] = f"{time.strftime('%H:%M:%S')} [{profile['short_name']}] {base_name}"
+                        _current_status["last_save"] = f"{time.strftime('%H:%M:%S')} [{profile['short_name']}] {display_name}"
                     update_tray_tooltip()
             except Exception as e:
                 logging.debug("[%s] 单个文档保存跳过: %s", profile["short_name"], e)
@@ -846,14 +854,17 @@ class Panel:
         bottom_bar = tk.Frame(self.tab_status, bg=self.COLOR_BG)
         bottom_bar.pack(fill=tk.X, pady=(10, 0))
 
+        # 1. 优先固定右侧操作按钮，确保 100% 完整显示，绝不被超长文件名挤压
+        self.btn_manual_save = ttk.Button(bottom_bar, text="⚡ 立即保存全部 (已勾选)", command=self.manual_save_all)
+        self.btn_manual_save.pack(side=tk.RIGHT, padx=(10, 0))
+
+        # 2. 左侧状态文字自适应填充剩余空间
         self.lbl_last_save = tk.Label(
             bottom_bar, text="最近保存: 尚未保存",
-            font=self.font_sub, bg=self.COLOR_BG, fg=self.COLOR_TEXT_MUTED
+            font=self.font_sub, bg=self.COLOR_BG, fg=self.COLOR_TEXT_MUTED,
+            anchor="w"
         )
-        self.lbl_last_save.pack(side=tk.LEFT)
-
-        self.btn_manual_save = ttk.Button(bottom_bar, text="⚡ 立即保存全部 (已勾选)", command=self.manual_save_all)
-        self.btn_manual_save.pack(side=tk.RIGHT)
+        self.lbl_last_save.pack(side=tk.LEFT, fill=tk.X, expand=True)
 
     def _build_log_tab(self):
         log_border = tk.Frame(self.tab_log, bg=self.COLOR_BORDER, padx=1, pady=1)
