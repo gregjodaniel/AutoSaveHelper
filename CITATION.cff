@@ -5,7 +5,7 @@ authors:
   given-names: Longqi
   orcid: https://orcid.org/0009-0007-5057-2583
 title: "AutoSaveHelper: CAD & Office Intelligent Auto-Save Assistant"
-version: 1.1.0
-date-released: 2026-09-30
+version: 1.1.1
+date-released: 2026-12-04
 url: https://github.com/gregjodaniel/AutoSaveHelper
 license: MIT
