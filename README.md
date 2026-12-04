@@ -2,7 +2,7 @@
 
 [![Platform](https://img.shields.io/badge/Platform-Windows-blue.svg)](https://microsoft.com/windows)
 [![Python](https://img.shields.io/badge/Python-3.8+-green.svg)](https://www.python.org)
-[![Version](https://img.shields.io/badge/Version-v1.1.0-brightgreen.svg)]()
+[![Version](https://img.shields.io/badge/Version-v1.1.1-brightgreen.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 专为工程设计与职场办公打造的 Windows 智能后台自动保存守护助手。支持 AutoCAD、国产 CAD（中望/浩辰）、WPS Office 以及 Microsoft Office 的静默自动保存与空闲态检测。
