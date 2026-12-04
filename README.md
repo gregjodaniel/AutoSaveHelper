@@ -1,9 +1,9 @@
-﻿# CAD & Office 智能自动保存助手 (AutoSaveHelper)
+# CAD & Office 智能自动保存助手 (AutoSaveHelper)
 
 [![Platform](https://img.shields.io/badge/Platform-Windows-blue.svg)](https://microsoft.com/windows)
 [![Python](https://img.shields.io/badge/Python-3.8+-green.svg)](https://www.python.org)
 [![Version](https://img.shields.io/badge/Version-v1.1.0-brightgreen.svg)]()
-[![License](https://img.shields.io/badge/License-Copyright%20©%202026-orange.svg)]()
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 专为工程设计与职场办公打造的 Windows 智能后台自动保存守护助手。支持 AutoCAD、国产 CAD（中望/浩辰）、WPS Office 以及 Microsoft Office 的静默自动保存与空闲态检测。
 
@@ -54,6 +54,4 @@ pyinstaller -w -F autosave_helper.py -i icon.ico --name "CAD_Office_AutoSaveHelp
 
 ## 📄 版权声明
 
-Copyright © 2026 gjd. All Rights Reserved.
-
-
+Copyright © 2026 Longqi Gao. 本项目采用 MIT License 开源，详见 LICENSE 文件。
